@@ -1,0 +1,88 @@
+<h1>Editar evento</h1>
+
+<form
+  action="/admin/eventos/<%= evento.id %>/editar"
+  method="POST"
+>
+
+  <!-- NOME -->
+  <input
+    type="text"
+    name="nome"
+    value="<%= evento.nome %>"
+    placeholder="Nome"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- SLUG -->
+  <input
+    type="text"
+    name="slug"
+    value="<%= evento.slug %>"
+    placeholder="Slug (ex: dtec-2026)"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- DATA DO EVENTO -->
+  <input
+    type="date"
+    id="data"
+    name="data"
+    value="<%= evento.data ? new Date(evento.data).toISOString().slice(0, 10) : '' %>"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- LOCAL -->
+  <input
+    type="text"
+    name="local"
+    value="<%= evento.local %>"
+    placeholder="Local (ex: Seara da Ciência)"
+  >
+
+  <br><br>
+
+
+  <!-- IMAGEM -->
+  <input
+    type="text"
+    name="imagem"
+    value="<%= evento.imagem %>"
+    placeholder="URL da imagem"
+  >
+
+  <br><br>
+
+
+  <!-- DESCRIÇÃO -->
+  <textarea
+    name="descricao"
+    placeholder="Descrição"
+  ><%= evento.descricao %></textarea>
+
+  <br><br>
+
+
+  <!-- CONTEÚDO -->
+  <textarea
+    name="conteudo"
+    placeholder="Conteúdo (ex: programação)"
+  ><%= evento.conteudo %></textarea>
+
+  <br><br>
+
+
+  <button type="submit">
+    Salvar
+  </button>
+
+</form>

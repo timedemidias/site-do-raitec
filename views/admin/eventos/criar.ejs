@@ -1,0 +1,83 @@
+<h1>Criar evento</h1>
+
+<form
+  action="/admin/eventos/criar"
+  method="POST"
+>
+
+  <!-- NOME -->
+  <input
+    type="text"
+    name="nome"
+    placeholder="Nome"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- SLUG -->
+  <input
+    type="text"
+    name="slug"
+    placeholder="Slug (ex: dtec-2026)"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- DATA DO EVENTO -->
+  <input
+    type="date"
+    id="data"
+    name="data"
+    required
+  >
+
+  <br><br>
+
+
+  <!-- LOCAL -->
+  <input
+    type="text"
+    name="local"
+    placeholder="Local (ex: Seara da Ciência)"
+  >
+
+  <br><br>
+
+
+  <!-- IMAGEM -->
+  <input
+    type="text"
+    name="imagem"
+    placeholder="URL da imagem"
+  >
+
+  <br><br>
+
+
+  <!-- DESCRIÇÃO -->
+  <textarea
+    name="descricao"
+    placeholder="Descrição"
+  ></textarea>
+
+  <br><br>
+
+
+  <!-- CONTEÚDO -->
+  <textarea
+    name="conteudo"
+    placeholder="Conteúdo (ex: programação)"
+  ></textarea>
+
+  <br><br>
+
+
+  <button type="submit">
+    Criar
+  </button>
+
+</form>

@@ -1,0 +1,78 @@
+<link rel="stylesheet" href="/css/admin.css">
+
+<div class="admin-container">
+
+  <!-- TOPO -->
+  <div class="page-header">
+
+    <h1>Eventos</h1>
+
+    <a
+      href="/admin/eventos/criar"
+      class="btn btn-primary"
+    > Novo evento </a>
+
+  </div>
+
+
+  <!-- GRID -->
+  <div class="admin-grid">
+
+    <% eventos.forEach(evento => {
+         const dataEvento = evento.data ? new Date(evento.data) : null;
+         const encerrado = dataEvento && dataEvento < new Date();
+    %>
+
+      <div class="card">
+
+        <h2>
+          <%= evento.nome %>
+        </h2>
+
+        <!-- DATA + STATUS -->
+        <p>
+          <% if (dataEvento) { %>
+            <%= dataEvento.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %>
+            &middot; <%= encerrado ? 'Encerrado' : 'Em breve' %>
+          <% } else { %>
+            Sem data definida
+          <% } %>
+        </p>
+
+        <!-- LOCAL -->
+        <p>
+          <%= evento.local %>
+        </p>
+
+        <!-- DESCRIÇÃO -->
+        <p>
+          <%= evento.descricao %>
+        </p>
+
+        <!-- AÇÕES -->
+        <div class="card-actions">
+
+          <a
+            href="/admin/eventos/<%= evento.id %>/editar"
+            class="btn btn-primary"
+          > Editar </a>
+
+          <form
+            action="/admin/eventos/<%= evento.id %>/deletar"
+            method="POST" >
+
+            <button
+              type="submit"
+              class="btn btn-danger">Excluir</button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>

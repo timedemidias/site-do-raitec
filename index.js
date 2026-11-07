@@ -44,6 +44,7 @@ const testeRoutes = require("./routes/teste");
 const authRoutes = require("./routes/admin/auth");
 const adminRoutes = require("./routes/admin/admin");
 const adminMembrosRoutes = require("./routes/admin/membros");
+const adminEventosRoutes = require("./routes/admin/eventos");
 
 // USAR ROTAS
 app.use("/", sobreRoutes);
@@ -60,6 +61,7 @@ app.use("/", authRoutes);
 app.use("/", adminRoutes);
 app.use("/", testeRoutes);
 app.use("/admin", adminMembrosRoutes);
+app.use("/admin", adminEventosRoutes);
 
 // ROTA PRINCIPAL
 app.get("/", (req, res) => {
