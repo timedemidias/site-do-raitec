@@ -22,12 +22,17 @@
             <p class="objetivo"><%= projeto.objetivo %></p>
         </div>
 
-        <% if (projeto.imagens && projeto.imagens.length > 0) { %>
-            <div class="hero-imagem">
-                <a href="<%= projeto.imagens[0] %>" class="glightbox" data-gallery="hero" data-type="image">
-                    <img src="<%= projeto.imagens[0] %>" alt="<%= projeto.nome %>">
-                </a>
-            </div>
+        <% if (projeto.imagem && projeto.imagem.length > 0) { %>
+            <%
+                const primeiraImg = typeof projeto.imagem[0] === 'string' ? projeto.imagem[0] : projeto.imagem[0].imagemurl;
+            %>
+            <% if (primeiraImg) { %>
+                <div class="hero-imagem">
+                    <a href="<%= primeiraImg %>" class="glightbox" data-gallery="hero" data-type="image">
+                        <img src="<%= primeiraImg %>" alt="<%= projeto.nome %>">
+                    </a>
+                </div>
+            <% } %>
         <% } %>
     </section>
 
@@ -50,7 +55,7 @@
                 <% if (projeto.equipe && projeto.equipe.length > 0) { %>
                     <li><a href="#equipe">Equipe</a></li>
                 <% } %>
-                <% if ((projeto.imagens && projeto.imagens.length > 1) || projeto.video) { %>
+                <% if ((projeto.imagem && projeto.imagem.length > 1) || projeto.video) { %>
                     <li><a href="#galeria">Galeria</a></li>
                 <% } %>
                 <li><a href="#resultados">Resultados</a></li>
@@ -213,34 +218,37 @@
         <% } %>
 
         <!-- GALERIA -->
-        <% if ((projeto.imagens && projeto.imagens.length > 0) || projeto.video) { %>
+        <% if ((projeto.imagem && projeto.imagem.length > 0) || projeto.video) { %>
             <section id="galeria" class="projeto-secao">
                 <h2>Galeria</h2>
                 <div class="secao-content">
 
                     <div class="galeria-grid" id="galeria-grid">
 
-                    <% if (projeto.imagens && projeto.imagens.length > 0) { %>
-                        <% projeto.imagens.forEach(imagem => { %>
-                            <a href="<%= imagem %>"
-                                class="glightbox galeria-item"
-                                data-gallery="projeto-galeria"
-                                data-type="image">
-                                <img src="<%= imagem %>" alt="<%= projeto.nome %>">
-                            </a>
-                        <% }); %>
-                    <% } %>
+                        <% if (projeto.imagem && projeto.imagem.length > 0) { %>
+                            <% projeto.imagem.forEach(imgObj => { %>
+                                <% const urlImg = typeof imgObj === 'string' ? imgObj : imgObj.imagemurl; %>
+                                <% if (urlImg) { %>
+                                    <a href="<%= urlImg %>"
+                                       class="glightbox galeria-item"
+                                       data-gallery="projeto-galeria"
+                                       data-type="image">
+                                        <img src="<%= urlImg %>" alt="<%= projeto.nome %>">
+                                    </a>
+                                <% } %>
+                            <% }); %>
+                        <% } %>
 
-                    <% if (projeto.video) { %>
-                        <div class="galeria-item galeria-item--video video-container">
-                            <iframe
-                                src="<%= projeto.video %>"
-                                title="Vídeo - <%= projeto.nome %>"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                    <% } %>
+                        <% if (projeto.video) { %>
+                            <div class="galeria-item galeria-item--video video-container">
+                                <iframe
+                                        src="<%= projeto.video %>"
+                                        title="Vídeo - <%= projeto.nome %>"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                </iframe>
+                            </div>
+                        <% } %>
                     </div>
                 </div>
             </section>

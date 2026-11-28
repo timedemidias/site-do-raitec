@@ -28,9 +28,16 @@
                             <a href="<%= projeto.id ? '/projetos/' + projeto.id : '#' %>" class="card-projeto">
 
                                 <div class="card-imagem">
-                                    <% if (projeto.imagens && projeto.imagens.length > 0 && projeto.imagens[0]) { %>
+                                    <%
+                                        let imgCapa = null;
+                                        if (projeto.imagem && projeto.imagem.length > 0 && projeto.imagem[0]) {
+                                            imgCapa = typeof projeto.imagem[0] === 'string' ? projeto.imagem[0] : projeto.imagem[0].imagemurl;
+                                        }
+                                    %>
+
+                                    <% if (imgCapa) { %>
                                         <img
-                                                src="<%= projeto.imagens[0] %>"
+                                                src="<%= imgCapa %>"
                                                 alt="<%= projeto.nome || 'Projeto sem nome' %>"
                                                 onerror="this.onerror=null; this.src='/images/placeholder.jpg';"
                                         >

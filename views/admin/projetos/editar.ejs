@@ -10,7 +10,12 @@
 
   <link rel="stylesheet" href="/css/admin.css">
   <link rel="stylesheet" href="/css/admin/projetos.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+
 </head>
+
+
 
 <body>
 
@@ -50,6 +55,9 @@
       <form
         action="/admin/projetos/<%= projeto.id %>/editar"
         method="POST"
+
+        enctype="multipart/form-data"
+
         class="admin-form"
       >
 
@@ -117,7 +125,7 @@
         </div>
 
 
-        <!-- EIXO TÉCNICO -->
+        <!-- EIXO -->
         <div class="form-group">
 
           <label>
@@ -317,17 +325,52 @@
 
         <!-- IMAGENS -->
         <div class="form-group">
+          <label>Imagens do projeto</label>
 
-          <label>
-            Imagens
-          </label>
+          <% const atuais = Array.isArray(projeto.imagem) ? projeto.imagem : []; %>
 
-          <textarea name="imagens"><%= helpers.listaParaTexto(projeto.imagens) %></textarea>
+          <% if (atuais.length > 0) { %>
+            <div class="preview-grid">
+              <% atuais.forEach((imgObj, i) => { %>
+                <%
+                  const urlImg = typeof imgObj === 'string' ? imgObj : imgObj.imagemurl;
+                  const publicIdImg = typeof imgObj === 'string' ? imgObj : (imgObj.imagepublicid || 'Sem ID');
+                %>
+                <% if (urlImg) { %>
+                  <div class="imagem-item">
+                    <!-- GLightbox envolvendo a imagem -->
+                    <a href="<%= urlImg %>"
+                       class="glightbox"
+                       data-gallery="admin-galeria"
+                       data-title="Public ID: <%= publicIdImg %>"
+                       data-description="Capa do Projeto" <% if (i === 0) { %>data-description="Imagem de Capa"<% } else { %>data-description="Imagem da Galeria"<% } %>>
+                      <img src="<%= urlImg %>" alt="Imagem <%= i + 1 %>">
+                    </a>
 
-          <small>
-            URLs separadas por vírgula. A primeira imagem é usada como capa
-          </small>
+                    <label>
+                      <input type="checkbox" name="removerImagens" value="<%= publicIdImg %>">
+                      Remover
+                    </label>
+                    <% if (i === 0) { %><em>Capa</em><% } %>
+                  </div>
+                <% } %>
+              <% }) %>
+            </div>
+            <small>Clique na imagem para ampliar. Marque as que deseja remover.</small>
+          <% } else { %>
+            <small>Este projeto ainda não tem imagens.</small>
+          <% } %>
 
+          <label for="imagens">Adicionar novas imagens (opcional)</label>
+          <input
+                  type="file"
+                  name="imagens"
+                  id="imagens"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+          >
+
+          <small>Deixe vazio para manter as atuais. Máximo de 10 por envio, 5 MB cada.</small>
         </div>
 
 
@@ -480,6 +523,17 @@
     </div>
 
   </main>
+
+  <!-- Script do GLightbox -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script>
+    // Inicializa o GLightbox nas imagens do painel administrativo
+    const lightbox = GLightbox({
+      selector: '.glightbox',
+      touchNavigation: true,
+      loop: true,
+    });
+  </script>
 
 </body>
 </html>

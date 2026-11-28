@@ -10,7 +10,11 @@
 
   <link rel="stylesheet" href="/css/admin.css">
   <link rel="stylesheet" href="/css/admin/projetos.css">
+
+
 </head>
+
+
 
 <body>
 
@@ -50,6 +54,9 @@
       <form
         action="/admin/projetos/criar"
         method="POST"
+
+        enctype="multipart/form-data"
+
         class="admin-form"
       >
 
@@ -116,7 +123,7 @@
         </div>
 
 
-        <!-- EIXO TÉCNICO -->
+        <!-- EIXO -->
         <div class="form-group">
 
           <label>
@@ -346,20 +353,18 @@
 
         <!-- IMAGENS -->
         <div class="form-group">
+          <label for="imagens">Imagens do projeto</label>
 
-          <label>
-            Imagens
-          </label>
+          <input
+                  type="file"
+                  name="imagens"
+                  id="imagens"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  required
+          >
 
-          <textarea
-            name="imagens"
-            placeholder="URL da imagem 1, URL da imagem 2"
-          ></textarea>
-
-          <small>
-            URLs separadas por vírgula. A primeira imagem é usada como capa
-          </small>
-
+          <small>JPG, PNG ou WEBP, até 5 MB cada (máximo 10). A primeira selecionada é a capa.</small>
         </div>
 
 

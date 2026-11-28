@@ -3,6 +3,9 @@ const express = require("express");
 const router = express.Router();
 const db = require("../../services/firebaseAdmin");
 
+const uploadImagem = require("../../middlewares/upload");
+const { enviarImagem, excluirImagem } = require("../../services/cloudinaryService");
+
 
 // MIDDLEWARE DE AUTENTICAÇÃO
 function verificarAuth(req, res, next) {
@@ -229,7 +232,6 @@ function montarProjeto(body) {
     duracao,
     linkDoc,
     linkGithub,
-    imagens,
     linguagens,
     melhorias,
     aplicacoes,
@@ -276,9 +278,10 @@ function montarProjeto(body) {
 
     linkGithub,
 
-    // ARRAYS SIMPLES
-    imagens: paraLista(imagens),
+    // ARRAY DAS IMAGENS
+    imagem: [],
 
+    // ARRAYS SIMPLES
     linguagens: paraLista(linguagens),
 
     melhorias: paraLista(melhorias),
@@ -344,38 +347,77 @@ router.get("/projetos/criar", (req, res) => {
 
 
 // CRIAR PROJETO
-router.post("/projetos/criar", async (req, res) => {
+router.post("/projetos/criar", uploadImagem, async (req, res) => {
+
+  const imagensEnviadas = [];
 
   try {
 
+    // erros do multer
+    if (req.erroUpload) {
+      return res.send(req.erroUpload);
+    }
+
+    // verifica se existe pelo menos uma imagem
+    if (!req.files || req.files.length === 0) {
+      return res.send("Selecione pelo menos uma imagem.");
+    }
+
     const projeto = montarProjeto(req.body);
 
-    // SE O SLUG NÃO FOR INFORMADO, GERA A PARTIR DO NOME
+    // Gera o slug
     const slug = slugify(req.body.slug) || slugify(req.body.nome);
 
     if (!slug) {
-      return res.send("Informe um nome ou slug válido para o projeto");
+      return res.send("Informe um nome ou slug válido para o projeto.");
     }
 
     projeto.slug = slug;
 
-    // IMPEDE SOBRESCREVER UM PROJETO JÁ EXISTENTE COM O MESMO SLUG
+    // verificando se já existe algum projeto com o mesmo slug
     const existente = await db.collection("projetos").doc(slug).get();
 
     if (existente.exists) {
       return res.send("Já existe um projeto com esse slug. Escolha outro.");
     }
 
-    // O ID DO DOCUMENTO PASSA A SER O PRÓPRIO SLUG
-    await db.collection("projetos").doc(slug).set(projeto);
+    // Faz upload de todas as imagens escolhidas
+    projeto.imagem = [];
+
+    for (const arquivo of req.files) {
+
+      const resultado = await enviarImagem(arquivo.buffer);
+
+      imagensEnviadas.push(resultado.publicId);
+
+      projeto.imagem.push({
+        imagemurl: resultado.url,
+        imagepublicid: resultado.publicId
+      });
+
+    }
+
+    // Salva o projeto no Firebase
+    await db.collection("projetos")
+        .doc(slug)
+        .set(projeto);
 
     res.redirect("/admin/projetos");
 
   } catch (erro) {
 
-    console.error(erro);
+    console.error("Erro ao criar projeto:", erro);
 
-    res.send("Erro ao criar projeto");
+    // Limpa imagens que já foram enviadas caso ocorra uma falha
+    for (const publicId of imagensEnviadas) {
+      try {
+        await excluirImagem(publicId);
+      } catch (erroExclusao) {
+        console.error("Erro ao excluir imagem:", erroExclusao);
+      }
+    }
+
+    res.send("Erro ao criar projeto.");
 
   }
 
@@ -424,52 +466,107 @@ router.get("/projetos/:id/editar", async (req, res) => {
 
 
 // EDITAR PROJETO
-router.post("/projetos/:id/editar", async (req, res) => {
+router.post("/projetos/:id/editar", uploadImagem, async (req, res) => {
+
+  const novasPublicIds = [];
 
   try {
 
+    if (req.erroUpload) return res.send(req.erroUpload);
+
+    const ref = db.collection("projetos").doc(req.params.id);
+    const doc = await ref.get();
+
+    if (!doc.exists) return res.send("Projeto não encontrado.");
+
+    const atuais = Array.isArray(doc.data().imagem) ? doc.data().imagem : [];
+
+    // checkboxes marcados (string se for 1, array se forem vários)
+    const remover = [].concat(req.body.removerImagens || []);
+
+    const mantidas = atuais.filter(i => !remover.includes(i.imagepublicid));
+    const removidas = atuais.filter(i => remover.includes(i.imagepublicid));
+
+    // 1) envia as novas
+    const novas = [];
+    for (const arquivo of (req.files || [])) {
+      const r = await enviarImagem(arquivo.buffer);
+      novasPublicIds.push(r.publicId);
+      novas.push({ imagemurl: r.url, imagepublicid: r.publicId });
+    }
+
     const projeto = montarProjeto(req.body);
-
-    // O SLUG É O ID DO DOCUMENTO, NÃO PODE SER ALTERADO NA EDIÇÃO
     projeto.slug = req.params.id;
+    projeto.imagem = [...mantidas, ...novas];
 
-    await db.collection("projetos")
-      .doc(req.params.id)
-      .update(projeto);
+    // 2) atualiza o Firestore
+    await ref.update(projeto);
+
+    // 3) só agora apaga as removidas do Cloudinary
+    for (const img of removidas) {
+      try {
+        await excluirImagem(img.imagepublicid);
+      } catch (e) {
+        console.error("Falha ao excluir imagem antiga:", e); // não bloqueia
+      }
+    }
 
     res.redirect("/admin/projetos");
 
   } catch (erro) {
 
-    console.error(erro);
+    console.error("Erro ao editar projeto:", erro);
 
-    res.send("Erro ao editar projeto");
+    // rollback das novas, o doc não foi alterado
+    for (const id of novasPublicIds) {
+      await excluirImagem(id).catch(() => {});
+    }
 
+    res.send("Erro ao editar projeto.");
   }
-
 });
 
 
 // DELETAR PROJETO
+
 router.post("/projetos/:id/deletar", async (req, res) => {
 
   try {
 
-    await db.collection("projetos")
-      .doc(req.params.id)
-      .delete();
+    const ref = db.collection("projetos").doc(req.params.id);
+
+    const doc = await ref.get();
+
+    if (!doc.exists) {
+      return res.send("Projeto não encontrado.");
+    }
+
+    const projeto = doc.data();
+
+    // Exclui todas as imagens do Cloudinary
+    for (const imagem of (projeto.imagem || [])) {
+
+      if (imagem.imagepublicid) {
+        await excluirImagem(imagem.imagepublicid);
+      }
+
+    }
+
+    // Exclui o documento do Firebase
+    await ref.delete();
 
     res.redirect("/admin/projetos");
 
   } catch (erro) {
 
-    console.error(erro);
+    console.error("Erro ao deletar projeto:", erro);
 
-    res.send("Erro ao deletar projeto");
+    res.send("Erro ao deletar projeto.");
 
   }
 
 });
+
 
 
 module.exports = router;
