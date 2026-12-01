@@ -1,14 +1,419 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>RAITec</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAITEC — Início</title>
+  <meta name="description" content="RAITEC: grupo de extensão da Universidade Federal do Ceará que desenvolve soluções tecnológicas para a sociedade.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Roboto:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-do-raitec\public\css\inicio.css">
 </head>
 <body>
 
-  <%- include("partials/header") %>
+  <!-- ================= NAVEGAÇÃO ================= -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="RAITEC - Início">
+      
+      <!-- Trocar pelo logo: <img src="img/logo.png" alt="RAITEC"> -->
+      <img src="img/logo.png" alt="RAITEC" onerror="this.replaceWith(document.createTextNode('RAITEC'))">
+    </a>
 
-  <h3>Página inicial</h3>
+    <button class="navbar__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="navbar__menu" id="menu" aria-label="Navegação principal">
+      <a href="index.html" class="active">INÍCIO</a>
+      <a href="quem-somos.html">QUEM SOMOS</a>
+      <a href="projetos.html">PROJETOS</a>
+      <a href="eventos.html">EVENTOS</a>
+      <a href="extensao.html">EXTENSÃO</a>
+      <a href="raipedia.html">RAIPÉDIA</a>
+      <a href="processo-seletivo.html">PROCESSO SELETIVO</a>
+      <a href="noticias.html">NOTÍCIAS</a>
+      <a href="contato.html">CONTATO</a>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1E1E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>
+    </svg>
+    <span>inicio</span>
+  </div>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero__media">
+        <!-- Foto com todos os membros + logo (símbolo + RAITEC) -->
+        <!-- <img src="img/membros.jpg" alt="Membros do RAITEC"> -->
+        <p class="placeholder">foto com todos os membros e a logo (símbolo + raitec)</p>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="panel panel--about">
+      <div class="panel__text">
+        <h2 class="pill pill--strong">
+          Criando soluções tecnológicas pra sociedade e o mundo!
+          <!-- <img src="img/simbolo.png" alt="" class="pill__icon"> -->
+        </h2>
+        <p class="pill pill--soft pill--body">
+          O Raitec é um grupo de extensão da Universidade Federal do Ceará (UFC), que desenvolve
+          projetos tecnológicos em parcerias com comunidades, escolas e outros grupos.
+        </p>
+      </div>
+
+      <div class="carousel carousel--dark" data-carousel data-autoplay="6000">
+        <div class="carousel__viewport">
+          <div class="carousel__track">
+            <!-- Cada .carousel__slide pode conter uma <img> -->
+            <div class="carousel__slide"><p class="placeholder">carrossel com fotos com vários projetos (+ de 1)</p></div>
+            <div class="carousel__slide"><p class="placeholder">projeto 2</p></div>
+            <div class="carousel__slide"><p class="placeholder">projeto 3</p></div>
+          </div>
+        </div>
+        <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+        <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+      </div>
+    </section>
+
+    <!-- ================= EXTENSÃO ================= -->
+    <section class="panel panel--extension">
+      <div class="carousel carousel--dark" data-carousel data-autoplay="7000">
+        <div class="carousel__viewport">
+          <div class="carousel__track">
+            <div class="carousel__slide"><p class="placeholder">carrossel com fotos de ações de extensão e seus projetos</p></div>
+            <div class="carousel__slide"><p class="placeholder">ação de extensão 2</p></div>
+            <div class="carousel__slide"><p class="placeholder">ação de extensão 3</p></div>
+          </div>
+        </div>
+        <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+        <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+      </div>
+
+      <div class="panel__text">
+        <h2 class="pill pill--strong">atuando por meio da EXTENSÃO UNIVERSITÁRIA</h2>
+        <p class="pill pill--soft pill--small">
+          Realizamos atividades em comunidades, instituições de ensino, ONGs, projetos, entre outros
+          locais, com o intuito de utilizar nossos projetos na prática ou prestar algum tipo de
+          assistência dentro das áreas de trabalho do RAITEC. Em alguns casos, deixamos nossos
+          projetos permanentemente a serviço desses Grupos e Comunidades.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= EIXOS ================= -->
+    <section class="section section--narrow">
+      <h2 class="pill pill--soft pill--wide">
+        Para fazer isso acontecer o Raitec divide os projetos em 3 áreas pilares:
+        SAÚDE, EDUCAÇÃO E SUSTENTABILIDADE.
+      </h2>
+
+      <div class="cards cards--axes">
+        <article class="card">
+          <div class="carousel carousel--dark carousel--card" data-carousel data-autoplay="5000">
+            <div class="carousel__viewport">
+              <div class="carousel__track">
+                <div class="carousel__slide"><p class="placeholder">CARROSSEL COM FOTOS DOS PROJETOS DO EIXO</p></div>
+                <div class="carousel__slide"><p class="placeholder">projeto do eixo 2</p></div>
+              </div>
+            </div>
+            <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+            <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+          </div>
+          <a href="projetos.html?eixo=saude" class="card__label">Eixo de Tecnologias em Saúde</a>
+        </article>
+
+        <article class="card">
+          <div class="carousel carousel--dark carousel--card" data-carousel data-autoplay="5500">
+            <div class="carousel__viewport">
+              <div class="carousel__track">
+                <div class="carousel__slide"><p class="placeholder">CARROSSEL COM FOTOS DOS PROJETOS DO EIXO</p></div>
+                <div class="carousel__slide"><p class="placeholder">projeto do eixo 2</p></div>
+              </div>
+            </div>
+            <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+            <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+          </div>
+          <a href="projetos.html?eixo=educacao" class="card__label">Eixo de Educação Inovacional</a>
+        </article>
+
+        <article class="card">
+          <div class="carousel carousel--dark carousel--card" data-carousel data-autoplay="6000">
+            <div class="carousel__viewport">
+              <div class="carousel__track">
+                <div class="carousel__slide"><p class="placeholder">CARROSSEL COM FOTOS DOS PROJETOS DO EIXO</p></div>
+                <div class="carousel__slide"><p class="placeholder">projeto do eixo 2</p></div>
+              </div>
+            </div>
+            <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+            <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+          </div>
+          <a href="projetos.html?eixo=sustentavel" class="card__label">Eixo Técnico Sustentável</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= DIVISÕES ================= -->
+    <section class="section section--narrow">
+      <h2 class="pill pill--soft pill--wide">
+        para sanar as necessidades internas existem as divisões MÍDIAS e PROCESSOS
+      </h2>
+
+      <div class="cards cards--divisions">
+        <article class="division">
+          <div class="division__top">
+            <div class="division__avatar">
+              <!-- <img src="img/midias.jpg" alt="Divisão de Mídias"> -->
+            </div>
+          </div>
+          <a href="midias.html" class="card__label">MÍDIAS</a>
+        </article>
+
+        <article class="division">
+          <div class="division__top">
+            <div class="division__avatar">
+              <!-- <img src="img/processos.jpg" alt="Divisão de Processos"> -->
+            </div>
+          </div>
+          <a href="processos.html" class="card__label">PROCESSOS</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= NOTÍCIAS / EVENTOS ================= -->
+    <section class="section news-events">
+      <div class="feed">
+        <h2 class="feed__title">NOTÍCIAS</h2>
+        <hr class="feed__line">
+        <div class="carousel carousel--light" data-carousel data-autoplay="6500">
+          <div class="carousel__viewport">
+            <div class="carousel__track">
+              <div class="carousel__slide">
+                <!-- <img src="img/noticia1.jpg" alt=""> -->
+                <a href="noticias.html" class="carousel__caption">título da notícia</a>
+              </div>
+              <div class="carousel__slide">
+                <a href="noticias.html" class="carousel__caption">título da notícia 2</a>
+              </div>
+              <div class="carousel__slide">
+                <a href="noticias.html" class="carousel__caption">título da notícia 3</a>
+              </div>
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+          <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+        </div>
+      </div>
+
+      <div class="feed">
+        <h2 class="feed__title">EVENTOS</h2>
+        <hr class="feed__line">
+        <div class="carousel carousel--light" data-carousel data-autoplay="7000">
+          <div class="carousel__viewport">
+            <div class="carousel__track">
+              <div class="carousel__slide">
+                <!-- <img src="img/evento1.jpg" alt=""> -->
+                <a href="eventos.html" class="carousel__caption">NOME DO EVENTO</a>
+              </div>
+              <div class="carousel__slide">
+                <a href="eventos.html" class="carousel__caption">NOME DO EVENTO 2</a>
+              </div>
+              <div class="carousel__slide">
+                <a href="eventos.html" class="carousel__caption">NOME DO EVENTO 3</a>
+              </div>
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" aria-label="Anterior"><span class="chevron"></span></button>
+          <button class="carousel__btn carousel__btn--next" aria-label="Próximo"><span class="chevron"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAMADA ================= -->
+    <section class="section join">
+      <h2 class="join__title">NÓS QUEREMOS VOCÊ!</h2>
+      <hr class="join__line">
+
+      <div class="join__grid">
+        <div class="join__photo">
+          <!-- <img src="img/queremos-voce.jpg" alt="Venha fazer parte do RAITEC"> -->
+          <p>foto em referência ao “tio Sam” do poster “I want you”</p>
+        </div>
+
+        <div class="join__content">
+          <h3 class="pill pill--strong">
+            Venha fazer parte do RAITEC, <small>aceitamos pessoas de todos os cursos!</small>
+          </h3>
+          <div class="join__text">
+            <p>
+              Trabalhe com tecnologia, adquira novos conhecimentos, aprenda na prática, tenha
+              experiências reais fora da faculdade e um resto de texto extremamente motivador e
+              empolgante para atrair pessoas pro RAITEC
+            </p>
+            <small>*apenas para estudantes da UFC*</small>
+            <a href="processo-seletivo.html" class="btn">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <img src="img/logo-footer.png" alt="Logo RAITEC" class="footer__logo" onerror="this.style.visibility='hidden'">
+
+      <div class="footer__info">
+        <p>© 2025 RAITEC — Todos os direitos reservados.</p>
+        <p>Contato: <a href="mailto:raitec@ufc.br">raitec@ufc.br</a></p>
+      </div>
+
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.400H7.700V13h2.700v8z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3.500v10H5zM6.700 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10.500 9h3.300v1.400c.5-.9 1.700-1.700 3.300-1.700 3.300 0 3.900 2.200 3.900 5V19h-3.500v-4.600c0-1.100 0-2.500-1.500-2.500s-1.800 1.200-1.800 2.400V19h-3.500z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       RAITEC — Página inicial (JavaScript)
+       ========================================================= */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMenu();
+      initCarousels();
+    });
+
+    /* ---------- Menu mobile ---------- */
+    function initMenu() {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('menu');
+      if (!toggle || !menu) return;
+
+      const setOpen = (open) => {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      };
+
+      toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+
+      // Fecha ao clicar em um link ou ao pressionar Esc
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+      // Fecha ao voltar para a tela grande
+      window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+      });
+    }
+
+    /* ---------- Carrosséis ---------- */
+    /*
+      Uso no HTML:
+        <div class="carousel" data-carousel data-autoplay="6000">
+          <div class="carousel__viewport">
+            <div class="carousel__track">
+              <div class="carousel__slide">...</div>
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev"></button>
+          <button class="carousel__btn carousel__btn--next"></button>
+        </div>
+
+      data-autoplay = intervalo em ms (omita para desativar).
+    */
+    function initCarousels() {
+      document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
+    }
+
+    function setupCarousel(root) {
+      const track = root.querySelector('.carousel__track');
+      const slides = Array.from(root.querySelectorAll('.carousel__slide'));
+      const prev = root.querySelector('.carousel__btn--prev');
+      const next = root.querySelector('.carousel__btn--next');
+      const delay = parseInt(root.dataset.autoplay, 10) || 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!track || slides.length === 0) return;
+
+      let index = 0;
+      let timer = null;
+
+      const goTo = (i) => {
+        index = (i + slides.length) % slides.length; // navegação circular
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slides.forEach((s, n) => s.setAttribute('aria-hidden', String(n !== index)));
+      };
+
+      const stop = () => { clearInterval(timer); timer = null; };
+      const start = () => {
+        if (!delay || reduceMotion || slides.length < 2) return;
+        stop();
+        timer = setInterval(() => goTo(index + 1), delay);
+      };
+
+      // Esconde botões se houver só um slide
+      if (slides.length < 2) {
+        [prev, next].forEach((b) => b && (b.hidden = true));
+      }
+
+      prev?.addEventListener('click', () => { goTo(index - 1); start(); });
+      next?.addEventListener('click', () => { goTo(index + 1); start(); });
+
+      // Pausa o autoplay ao passar o mouse / focar
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+
+      // Teclado (setas) quando o carrossel está em foco
+      root.setAttribute('tabindex', '0');
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { goTo(index - 1); }
+        if (e.key === 'ArrowRight') { goTo(index + 1); }
+      });
+
+      // Swipe no celular
+      let startX = 0;
+      let deltaX = 0;
+      root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; deltaX = 0; stop(); }, { passive: true });
+      root.addEventListener('touchmove', (e) => { deltaX = e.touches[0].clientX - startX; }, { passive: true });
+      root.addEventListener('touchend', () => {
+        if (Math.abs(deltaX) > 50) goTo(index + (deltaX < 0 ? 1 : -1));
+        start();
+      });
+
+      // Só roda o autoplay quando o carrossel está visível na tela
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(root);
+      } else {
+        start();
+      }
+
+      goTo(0);
+    }
+  </script>
 
 </body>
 </html>
